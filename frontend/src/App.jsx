@@ -2,7 +2,8 @@ import { BrowserRouter , Routes ,Route, Router } from "react-router-dom"
 import Home from "../pages/Home";
 import Navbar from "./components/Navbar"
 import Favorties from ".././pages/Favorites";
-import Stats from "pages/Stats";
+import Stats from ".././pages/Stats";
+
 
 
 const App = () => {
