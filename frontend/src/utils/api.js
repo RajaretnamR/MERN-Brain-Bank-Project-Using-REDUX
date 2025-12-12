@@ -14,3 +14,4 @@ export const updateThought = (id, thoughtData) => API.put(`/thoughts/${id}`, tho
 export const deleteThought = (id) => API.delete(`/thoughts/${id}`); 
 export const toggleFavorite = (id) => API.patch(`/thoughts/${id}/favorite`); 
 export const fetchFavorites = (id) => API.get(`thoughts/favorites/all`); 
+export const fetchStats = (id) => API.get(`thoughts/stats/summary`);

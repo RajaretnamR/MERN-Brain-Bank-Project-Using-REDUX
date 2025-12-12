@@ -80,6 +80,19 @@ export const getFavoriteThoughts = createAsyncThunk(
     }
 )
 
+export const getThoughtStats = createAsyncThunk(
+    "thought/getStats",
+        // _ => idhu edhuku poduranga na epavum Thunk Create panum bodhu 2 paramters kudukanum 1st enaku edhum kuduka illa so empty kaga adha kudkure :
+    async(_, {rejectWithValue}) => {
+        try{
+            const response = await api.fetchStats();
+            return response.data;
+        }catch(err){
+            return rejectWithValue(err.response.data)
+        }
+    }
+)
+
 
 
 
@@ -184,6 +197,12 @@ const thoughtSlice = createSlice({
             // get favorites
              .addCase(getFavoriteThoughts.fulfilled, (state, action) => {
                 state.thoughts = action.payload.data;
+            })
+
+            // get Stats :
+            .addCase(getThoughtStats.fulfilled, (state , action) => {
+                state.stats = action.payload.data;
+                state.loading = false ;
             })
 
             

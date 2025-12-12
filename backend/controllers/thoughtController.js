@@ -235,6 +235,55 @@ export const getFavorite = async(req, res) => {
   }
 }
 
+// @desc Get thought statistics
+// @route Get /api/thoughts/stats/summary
+// @access Private
+
+export const getStats = async(req, res) => {
+
+    try{
+
+        const totalThoughts = await Thought.countDocuments();
+        const favoriteCount = await Thought.countDocuments({ isFavorite:true });
+
+        // Count by category
+        const categoryStats = await Thought.aggregate([
+            {
+                $group:{
+                    _id:"$category",
+                    count:{$sum:1}
+                }
+            },
+            {
+                $sort:{count:-1}
+            }
+        ]);
+
+        // Get all unique tags
+        const allTags = await Thought.distinct("tags");
+
+        res.status(200).json({
+            success:true,
+            data:{
+                totalThoughts,
+                favoriteCount,
+                categoryBreakdown:categoryStats,
+                totalCategories:categoryStats.length,
+                allTags:allTags,
+                totalTags:allTags.length
+            }
+        })
+
+    }catch(error){
+        res.status(500).json({
+            success:false,
+            message:"Server Error",
+            error:error.message,
+        })
+    }
+
+}
+
 
 
 

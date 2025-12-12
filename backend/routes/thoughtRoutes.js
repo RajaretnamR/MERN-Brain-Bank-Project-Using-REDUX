@@ -1,6 +1,6 @@
 
 import express from "express";
-import { getThoughts , createThoughts , updateThought , deleteThought , getFavorite , toggleFavorite } from "../controllers/thoughtController.js";
+import { getThoughts , createThoughts , updateThought , deleteThought , getFavorite , toggleFavorite ,  getStats } from "../controllers/thoughtController.js";
 
 
 //Router ah express la irudnhu call panure 1st :
@@ -9,6 +9,8 @@ const router = express.Router();
 
 router.get("/favorites/all" , getFavorite);
 
+router.get("/stats/summary", getStats);
+
  
 
 
@@ -16,6 +18,7 @@ router.get("/favorites/all" , getFavorite);
 router.route("/")
 .get(getThoughts)
 .post(createThoughts)
+
 
 router.patch("/:id/favorite" , toggleFavorite);
 
